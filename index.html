@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nishant & Aparna | Wedding Story</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <!-- GSAP -->
+  <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(to bottom, #8060c9, #fdfdfd);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 80px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(185deg,#9f83df, #fff);
+      flex-direction: column;
+    }
+    .reveal{
+      color: rgb(255, 255, 255);
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.4rem;
+      opacity: 0.8;
+    }
+
+ /* HERO ADVANCED */
+.hero {
+  position: relative;
+  overflow: hidden;
+   display: flex;
+  align-items: stretch;
+}
+
+/* HALF CIRCLE */
+.hero-bg-circle {
+  position: absolute;
+  right: -250px;
+  top: 50%;
+  width: 500px;
+  height: 500px;
+  background: rgba(255,255,255,0.35);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  z-index: 1;
+}
+
+.hero-text {
+  flex: 1;
+  text-align: left;
+}
+
+.hero-text h1 {
+  font-size: 3rem;
+  color: rgb(255, 255, 255);
+  min-height: 3.5rem;
+}
+
+.hero-text p {
+  font-size: 1.4rem;
+  opacity: 0.85;
+  min-height: 2rem;
+}
+
+/* FLOWER */
+.hero-flower {
+  flex: 1;
+  display: flex;
+  /* justify-content: flex-end; */
+}
+
+.hero-flower img {
+  max-width: 360px;
+  width: 100%;
+  transform: scale(1.2);
+filter: drop-shadow(0 90px 40px rgba(0,0,0,0.12));
+
+  pointer-events: none;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+    height: 100%;
+  }
+
+  .hero-text {
+    text-align: center;
+  }
+
+  /* THIS pushes flower to bottom */
+  .hero-flower {
+    justify-content: center;
+    margin-top: auto;
+    padding-top: 40px;
+  }
+
+}
+@media (max-width: 768px) {
+  .hero::after {
+    height: 100px;
+    background-size: auto 80px;
+  }
+
+  .story {
+    padding-top: 120px;
+  }
+}
+
+
+
+    /* STORY BLOCKS */
+    .story {
+       background: white;
+       
+  position: relative;
+  z-index: 1;
+  /* padding-top: 160px; */
+
+
+    }
+
+    .story-block {
+      margin: 80px 0;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .story-block:nth-child(even) {
+      text-align: right;
+    }
+
+    .story h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3rem;
+      color: #c59d5f;
+      margin-bottom: 15px;
+    }
+
+    .story p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: auto;
+      line-height: 1.7;
+    }
+
+    /* ANNOUNCEMENT */
+    /* .announcement {
+      background: linear-gradient(135deg,#c0b4dc, #ffa1a1, white);
+      flex-direction: column;
+    } */
+
+    /* .announcement h1 {
+      font-size: 3.5rem;
+    }
+
+    .announcement h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4rem;
+      margin: 20px 0;
+      color: #b08968;
+    } */
+.announcement {
+  background: #f9f7f3; /* ivory */
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+#typewriter {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  letter-spacing: 1px;
+  color: #333;
+}
+
+/* Cursor */
+#typewriter::after {
+  content: "|";
+  margin-left: 5px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  #typewriter {
+    font-size: 2.2rem;
+  }
+}
+
+
+
+    /* EVENTS */
+    .events {
+      background: #fff;
+      flex-direction: column;
+    }
+
+    .timeline {
+      position: relative;
+      margin-top: 60px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 2px;
+      height: 100%;
+      background: #e7c87f;
+      transform: translateX(-50%);
+    }
+
+    .event {
+      margin: 50px 0;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .event h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.4rem;
+      color: #c59d5f;
+    }
+    .image{
+      align-items: left;
+      text-align: left;
+    }
+
+    .event p {
+      font-size: 1.1rem;
+      margin-top: 5px;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #f8d7da;
+      flex-direction: column;
+    }
+
+    .footer p {
+      font-size: 1.3rem;
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+
+      .announcement h2 {
+        font-size: 3rem;
+      }
+
+      .story-block:nth-child(even) {
+        text-align: center;
+      }
+    }
+    /* FLORAL DIVIDER BETWEEN HERO & STORY */
+/* FULL WIDTH FLORAL DIVIDER */
+/* .story::before {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100vw;             
+  height: 140px;             
+  background-image: url("images/flower-div2.png" );
+  background-repeat: repeat-x;
+  background-position: center bottom;
+  background-size: auto 120px; 
+  z-index: 5;
+  pointer-events: none;
+} */
+.events {
+  padding: 5rem 1rem;
+  background: radial-gradient(circle at top, #fff6ec, #fff);
+}
+
+.events-title {
+  text-align: center;
+  font-family: 'Great Vibes', cursive;
+  font-size: 3rem;
+  margin-bottom: 4rem;
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  perspective: 1200px;
+}
+
+.flip-card {
+  height: 320px;
+  cursor: pointer;
+}
+
+.flip-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.9s cubic-bezier(.4,.2,.2,1);
+  transform-style: preserve-3d;
+}
+
+.flip-card.active .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front,
+.flip-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 2rem;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+}
+
+.flip-front h3 {
+  font-size: 1.6rem;
+  margin-bottom: .5rem;
+}
+
+.tap {
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+  color: #fff;
+}
+
+.flip-back h4 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* THEME COLORS */
+
+.haldi .flip-front {
+  background: linear-gradient(135deg, #fff3b0, #ffd84d);
+}
+.haldi .flip-back {
+  background: linear-gradient(135deg, #f6c400, #d48b00);
+}
+
+.mehendi .flip-front {
+  background: linear-gradient(135deg, #e6f4ea, #b6e2c2);
+}
+.mehendi .flip-back {
+  background: linear-gradient(135deg, #1e6f3d, #114b2a);
+}
+
+.wedding .flip-front {
+  background: linear-gradient(135deg, #ffe3e3, #ffb3b3);
+}
+.wedding .flip-back {
+  background: linear-gradient(135deg, #9c1b1b, #5e0f0f);
+}
+
+.reception .flip-front {
+  background: linear-gradient(135deg, #fff7e6, #ffe2a8);
+}
+.reception .flip-back {
+  background: linear-gradient(135deg, #b08d2f, #6d561a);
+}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <!-- HERO -->
+<!-- HERO -->
+<section class="hero">
+  <!-- <div class="hero-bg-circle"></div> -->
+
+  <div class="container hero-content">
+    <div class="hero-text">
+      <h1 id="type-title"></h1>
+      <p id="type-sub"></p>
+    </div>
+
+    <div class="hero-flower">
+      <img src="images/couple2.png" alt="Decorative flower" />
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- STORY -->
+  <section class="story">
+    <div class="container">
+      <div class="story-block">
+        <h2>How We Met</h2>
+        <p>A chance meeting turned into endless conversations and quiet smiles.</p>
+      </div>
+
+      <div class="story-block">
+        <h2>The Proposal</h2>
+        <p>A simple moment, a heartfelt question, and a lifetime promise.</p>
+      </div>
+
+      <div class="story-block">
+        <h2>With Our Families</h2>
+        <p>Two families, one bond, and blessings that made it all complete.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANNOUNCEMENT -->
+  <!-- <section class="announcement">
+    <div class="container">
+      <h1>Nishant & Aparna</h1>
+      <h2>are getting married</h2>
+      <p>and we would love for you to be part of our celebration</p>
+    </div>
+  </section> -->
+<section class="announcement">
+  <div class="container">
+    <h1 id="typewriter"></h1>
+  </div>
+</section>
+
+  <!-- EVENTS -->
+  <!-- <section class="events">
+    <div class="container">
+      <h2 style="font-family:'Great Vibes', cursive; font-size:3rem;">Wedding Celebrations</h2>
+
+      <div class="timeline">
+        <div class="event">
+          <h3>Haldi Ceremony</h3>
+          <p>24 January · Morning</p>
+        </div>
+
+        <div class="event">
+          <h3>Mehendi Ceremony</h3>
+          <p>24 January · Evening</p>
+        </div>
+
+        <div class="event">
+          <h3>Wedding Ceremony</h3>
+          <p>25 January · Night</p>
+        </div>
+
+        <div class="event">
+          <h3>Reception</h3>
+          <p>26 January · Evening</p>
+        </div>
+      </div>
+    </div>
+  </section> -->
+<section class="events">
+  <div class="container">
+    <h2 class="events-title">Wedding Celebrations</h2>
+
+    <div class="event-grid">
+
+      <!-- Haldi -->
+      <div class="flip-card haldi">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <h3>Haldi Ceremony</h3>
+            <p>24 January · Morning</p>
+            <span class="tap">Tap to reveal</span>
+          </div>
+          <div class="flip-back">
+            <h4>Haldi Ceremony</h4>
+            <p>
+              A joyful ritual filled with turmeric, laughter and blessings.  
+              Wear yellow & get ready to glow 🌼
+            </p>
+            <small>📍 Bride’s Residence</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mehendi -->
+      <div class="flip-card mehendi">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <h3>Mehendi Ceremony</h3>
+            <p>24 January · Evening</p>
+            <span class="tap">Tap to reveal</span>
+          </div>
+          <div class="flip-back">
+            <h4>Mehendi Night</h4>
+            <p>
+              Henna, music & dance under the stars.  
+              Dark mehendi, deeper love 💚
+            </p>
+            <small>🎶 Live Music & Dance</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wedding -->
+      <div class="flip-card wedding">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <h3>Wedding Ceremony</h3>
+            <p>25 January · Night</p>
+            <span class="tap">Tap to reveal</span>
+          </div>
+          <div class="flip-back">
+            <h4>The Big Moment</h4>
+            <p>
+              Two souls, one sacred promise.  
+              Join us as vows are exchanged ❤️
+            </p>
+            <small>🔥 Under the Mandap</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reception -->
+      <div class="flip-card reception">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <h3>Reception</h3>
+            <p>26 January · Evening</p>
+            <span class="tap">Tap to reveal</span>
+          </div>
+          <div class="flip-back">
+            <h4>Reception Party</h4>
+            <p>
+              Dinner, laughter & celebrations.  
+              Let’s toast to love 🥂
+            </p>
+            <small>✨ Grand Ballroom</small>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- FOOTER -->
+  <section class="footer">
+    <div class="container">
+      <p>With love & warm wishes</p>
+    </div>
+  </section>
+
+  <!-- GSAP ANIMATIONS -->
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.utils.toArray(".reveal").forEach(el => {
+      gsap.from(el, {
+        opacity: 0,
+        y: 30,
+        duration: 1,
+        scrollTrigger: {
+          trigger: el,
+          start: "top 80%"
+        }
+      });
+    });
+
+    gsap.utils.toArray(".story-block").forEach(block => {
+      gsap.to(block, {
+        opacity: 1,
+        y: 0,
+        duration: 1,
+        scrollTrigger: {
+          trigger: block,
+          start: "top 75%"
+        }
+      });
+    });
+
+    gsap.utils.toArray(".event").forEach(event => {
+      gsap.to(event, {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        scrollTrigger: {
+          trigger: event,
+          start: "top 80%"
+        }
+      });
+    });
+    
+  </script>
+<script>
+  const titleText = "Every love story is beautiful…";
+  const subText = "but ours is my favourite.";
+
+  let t1 = 0, t2 = 0;
+
+  function typeTitle() {
+    if (t1 < titleText.length) {
+      document.getElementById("type-title").innerHTML += titleText.charAt(t1);
+      t1++;
+      setTimeout(typeTitle, 80);
+    } else {
+      setTimeout(typeSub, 400);
+    }
+  }
+
+  function typeSub() {
+    if (t2 < subText.length) {
+      document.getElementById("type-sub").innerHTML += subText.charAt(t2);
+      t2++;
+      setTimeout(typeSub, 60);
+    }
+  }
+
+  window.addEventListener("load", typeTitle);
+  gsap.to(".hero-flower img", {
+  y: -15,
+  duration: 3,
+  repeat: -1,
+  yoyo: true,
+  ease: "sine.inOut"
+});
+
+const texts = [
+  "Nishant & Aparna",
+  "are getting married",
+  "You are invited to be part of it"
+];
+
+let count = 0;
+let index = 0;
+let currentText = "";
+let letter = "";
+const speed = 80;
+const eraseSpeed = 40;
+const delayBetween = 1200;
+
+function type() {
+  if (index < texts[count].length) {
+    letter = texts[count].slice(0, ++index);
+    document.getElementById("typewriter").textContent = letter;
+    setTimeout(type, speed);
+  } else {
+    setTimeout(erase, delayBetween);
+  }
+}
+
+function erase() {
+  if (index > 0) {
+    letter = texts[count].slice(0, --index);
+    document.getElementById("typewriter").textContent = letter;
+    setTimeout(erase, eraseSpeed);
+  } else {
+    count = (count + 1) % texts.length;
+    setTimeout(type, 400);
+  }
+}
+
+type();
+if (count === 0) {
+  document.getElementById("typewriter").style.fontFamily = "Great Vibes, cursive";
+  document.getElementById("typewriter").style.fontSize = "3.5rem";
+} else {
+  document.getElementById("typewriter").style.fontFamily = "Playfair Display, serif";
+  document.getElementById("typewriter").style.fontSize = "3rem";
+}
+
+
+</script>
+<script>
+  document.querySelectorAll('.flip-card').forEach(card => {
+    card.addEventListener('click', () => {
+      card.classList.toggle('active');
+    });
+  });
+</script>
+
+</body>
+</html>
